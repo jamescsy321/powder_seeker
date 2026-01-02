@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Powder Seeker | 日本頂級滑雪航點</title>
+    <meta name="description" content="追尋日本各地的粉雪天堂，即時天氣預報與滑雪場指南。">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <header class="main-header" id="navbar">
+        <div class="container header-content">
+            <a href="#" class="logo">POWDER<span>SEEKER</span></a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#weather-search">天氣預報</a></li>
+                    <li><a href="#resorts">精選雪場</a></li>
+                    <li><a href="#packages">套裝行程</a></li>
+                    <li><a href="#community">教練預約</a></li>
+                    
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-login" id="loginBtn">會員登入</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主視覺區 -->
+    <section class="hero-section">
+        <div class="container hero-content">
+            <span class="section-tag">Welcome to Winter</span>
+            <h1>追尋日本<br>極致粉雪</h1>
+            <p>橫跨北海道至長野，為你精選日本最具魅力的滑雪點。從新手的第一堂課到粉雪狂熱者的探索，我們為你準備好了一切。</p>
+            <div class="hero-btns">
+                <a href="#weather-search" class="btn-primary">即時雪況查詢</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 天氣預報 -->
+    <section id="weather-search" class="weather-section">
+        <div class="container">
+            <div class="weather-header">
+                <span class="section-tag">Live Status</span>
+                <h2>即時雪山氣候區</h2>
+                <p>掌握降雪量與低溫動向，選擇最適合的出發時刻。</p>
+            </div>
+            
+            <div class="weather-search-box">
+                <select id="region-select">
+                    <option value="">選擇區域</option>
+                    <option value="hokkaido">北海道 (Hokkaido)</option>
+                    <option value="nagano">長野縣 (Nagano)</option>
+                    <option value="niigata">新潟縣 (Niigata)</option>
+                    <option value="tohoku">東北地區 (Tohoku)</option>
+                </select>
+                <select id="resort-select">
+                    <option value="">請先選擇區域...</option>
+                </select>
+                <button class="btn-search" id="searchWeatherBtn">查看詳細預報</button>
+            </div>
+
+            <div id="weather-result-container">
+                <!-- 由 JS 動態生成 -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 熱門雪場 -->
+    <section id="resorts" class="featured-resorts">
+        <div class="container">
+            <div class="weather-header">
+                <span class="section-tag">Premium Collection</span>
+                <h2>本季推薦滑雪場</h2>
+            </div>
+            
+            <div class="resort-grid">
+                <article class="resort-card">
+                    <img src="https://images.unsplash.com/photo-1551698618-1fed5d97530d?auto=format&fit=crop&w=800&q=80" alt="二世谷">
+                    <div class="card-overlay">
+                        <span class="card-tag">Hokkaido</span>
+                        <h3>二世谷安努普利</h3>
+                        <p>以世界級的粉雪著稱，適合所有程度的滑雪者。</p>
+                    </div>
+                </article>
+
+                <article class="resort-card">
+                    <img src="https://images.unsplash.com/photo-1605540436563-5bca919ae766?auto=format&fit=crop&w=800&q=80" alt="白馬">
+                    <div class="card-overlay">
+                        <span class="card-tag">Nagano</span>
+                        <h3>白馬八方尾根</h3>
+                        <p>1998冬奧會場，擁有廣闊的雪道與壯麗山景。</p>
+                    </div>
+                </article>
+
+                <article class="resort-card">
+                    <img src="https://images.unsplash.com/photo-1520113526514-44561b39512d?auto=format&fit=crop&w=800&q=80" alt="苗場">
+                    <div class="card-overlay">
+                        <span class="card-tag">Niigata</span>
+                        <h3>苗場滑雪場</h3>
+                        <p>交通便利且設施完善，深受家庭與年輕人喜愛。</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 Powder Seeker Travel. All rights reserved.</p>
+            <p style="margin-top: 1rem; opacity: 0.5;">探索日本最美的雪跡</p>
+        </div>
+    </footer>
+
+    <!-- 登入彈窗 -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2 style="margin-bottom: 2rem; font-family: var(--font-heading);">會員登入</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>電子郵件</label>
+                    <input type="email" placeholder="example@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>密碼</label>
+                    <input type="password" placeholder="輸入您的密碼" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">立即登入</button>
+                <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: var(--text-muted);">
+                    還沒有帳號？ <a href="#" style="color: var(--primary); text-decoration: none;">點此註冊</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
